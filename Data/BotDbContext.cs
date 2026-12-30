@@ -73,7 +73,7 @@ public class BotDbContext : DbContext
 
         modelBuilder.Entity<SignalRecord>(e =>
         {
-            e.ToTable("bot9_signals");
+            e.ToTable("bot9_signals", tb => tb.HasTrigger("trg_bot9_bot9_signals_to_bots"));
             e.HasKey(s => s.Id);
             e.Property(s => s.Id).UseIdentityColumn();
             e.Property(s => s.Symbol).HasMaxLength(50);
